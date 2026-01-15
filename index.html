@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tower Defense — Mini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>🛡️ Tower Defense</h1>
+      <p class="sub">Place des tours • Survis aux vagues • Upgrade</p>
+    </header>
+
+    <section class="hud">
+      <div class="pill">❤️ Base : <span id="baseHp">20</span></div>
+      <div class="pill">🪙 Gold : <span id="gold">120</span></div>
+      <div class="pill">🌊 Vague : <span id="wave">1</span></div>
+      <button id="start" class="btn">▶️ Lancer vague</button>
+      <button id="pause" class="btn ghost">⏸ Pause</button>
+      <button id="reset" class="btn ghost">🔄 Reset</button>
+    </section>
+
+    <section class="layout">
+      <div class="canvasWrap">
+        <canvas id="c" width="720" height="420"></canvas>
+        <div class="hint">Clique pour placer une tour • Touche <kbd>U</kbd> pour upgrade la tour sélectionnée • <kbd>Del</kbd> pour vendre</div>
+      </div>
+
+      <aside class="shop">
+        <h2>Shop</h2>
+        <button class="shopBtn" data-type="basic">
+          🔫 Tour basique <span>60🪙</span>
+          <small>Portée moyenne • Dégâts 8 • Cadence 0.6s</small>
+        </button>
+        <button class="shopBtn" data-type="sniper">
+          🎯 Sniper <span>90🪙</span>
+          <small>Longue portée • Dégâts 16 • Cadence 1.1s</small>
+        </button>
+        <button class="shopBtn" data-type="rapid">
+          ⚡ Mitrailleuse <span>80🪙</span>
+          <small>Courte portée • Dégâts 5 • Cadence 0.25s</small>
+        </button>
+
+        <div class="panel">
+          <h3>Tour sélectionnée</h3>
+          <div id="sel">Aucune</div>
+          <div class="row">
+            <button id="upgrade" class="btn">⬆️ Upgrade</button>
+            <button id="sell" class="btn ghost">💸 Vendre</button>
+          </div>
+          <p class="muted">Astuce : clique sur une tour pour la sélectionner.</p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
